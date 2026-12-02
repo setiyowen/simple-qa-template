@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+playwright-report/
+test-results/
+*.png
+*.mp4
+.env
+.env.local
+.auth/
+.DS_Store

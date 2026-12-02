@@ -1,0 +1,29 @@
+name: QA
+
+on:
+  push: { branches: [ main ] }
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  playwright:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: auth
+        run: npx playwright test --project=auth
+        env:
+          ERZA_EMAIL: ${{ secrets.ERZA_EMAIL }}
+          ERZA_PASSWORD: ${{ secrets.ERZA_PASSWORD }}
+          ERZA_BASE_URL: ${{ secrets.ERZA_BASE_URL || 'https://dev.erza.ai' }}
+      - name: e2e
+        if: always()
+        run: npx playwright test --project=chromium
+        env:
+          ERZA_EMAIL: ${{ secrets.ERZA_EMAIL }}
+          ERZA_PASSWORD: ${{ secrets.ERZA_PASSWORD }}
+          ERZA_BASE_URL: ${{ secrets.ERZA_BASE_URL || 'https://dev.erza.ai' }}

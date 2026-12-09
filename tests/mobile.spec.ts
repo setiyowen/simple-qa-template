@@ -10,9 +10,7 @@
  */
 import { test, expect } from '@playwright/test';
 
-const deviceName = test.info().project.name;
-
-test.describe(`Mobile smoke (${deviceName})`, () => {
+test.describe.parallel('Mobile smoke', () => {
   test('landing page loads and has no horizontal overflow', async ({ page }) => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');

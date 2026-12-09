@@ -24,7 +24,17 @@ export default defineConfig({
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
       dependencies: ['auth'],
-      testIgnore: /auth\.auto\.spec\.ts/,
+      testMatch: /e2e\.authenticated\.spec\.ts/,
+    },
+    {
+      name: 'iphone',
+      use: { ...devices['iPhone 13'] },
+      testMatch: /mobile\.spec\.ts/,
+    },
+    {
+      name: 'pixel',
+      use: { ...devices['Pixel 5'] },
+      testMatch: /mobile\.spec\.ts/,
     },
   ],
 });

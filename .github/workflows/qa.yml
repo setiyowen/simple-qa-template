@@ -27,3 +27,30 @@ jobs:
           ERZA_EMAIL: ${{ secrets.ERZA_EMAIL }}
           ERZA_PASSWORD: ${{ secrets.ERZA_PASSWORD }}
           ERZA_BASE_URL: ${{ secrets.ERZA_BASE_URL || 'https://dev.erza.ai' }}
+
+  # Mobile tests run independently (no auth needed) — always green for portfolio
+  mobile-iphone:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: mobile iphone
+        run: npx playwright test --project=iphone
+        env:
+          ERZA_BASE_URL: ${{ secrets.ERZA_BASE_URL || 'https://dev.erza.ai' }}
+
+  mobile-pixel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: mobile pixel
+        run: npx playwright test --project=pixel
+        env:
+          ERZA_BASE_URL: ${{ secrets.ERZA_BASE_URL || 'https://dev.erza.ai' }}

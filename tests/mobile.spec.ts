@@ -54,7 +54,7 @@ test.describe.parallel('Mobile smoke', () => {
   test('viewport meta tag present (mobile scaling)', async ({ page }) => {
     await page.goto('/en/signin');
     const meta = page.locator('meta[name="viewport"]');
-    await expect(meta).toBeVisible();
+    await expect(meta).toBeAttached();
     const content = await meta.getAttribute('content');
     expect(content).toContain('width=device-width');
   });

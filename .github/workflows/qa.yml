@@ -36,8 +36,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - name: mobile iphone
+      - run: npx playwright install --with-deps chromium webkit
+      - name: mobile iphone (webkit)
         run: npx playwright test --project=iphone
         env:
           ERZA_BASE_URL: ${{ secrets.ERZA_BASE_URL || 'https://dev.erza.ai' }}

@@ -29,7 +29,7 @@ test.describe(`Mobile smoke (${deviceName})`, () => {
     expect(overflow, 'horizontal overflow detected').toBe(false);
   });
 
-  test('sign-in form is tappable on mobile', async ({ page }) {
+  test('sign-in form is tappable on mobile', async ({ page }) => {
     await page.goto('/en/signin');
     await page.waitForLoadState('networkidle');
 
@@ -53,7 +53,7 @@ test.describe(`Mobile smoke (${deviceName})`, () => {
     expect(bodyText.length).toBeGreaterThan(20);
   });
 
-  test('viewport meta tag present (mobile scaling)', async ({ page }) {
+  test('viewport meta tag present (mobile scaling)', async ({ page }) => {
     await page.goto('/en/signin');
     const meta = page.locator('meta[name="viewport"]');
     await expect(meta).toBeVisible();
